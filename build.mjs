@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile, cp } from 'node:fs/promises';
-const pages = ['publications', 'software', 'talks', 'teaching', 'cv', 'outreach', 'contact', 'sources'];
+const pages = ['publications', 'software', 'honors', 'talks', 'teaching', 'cv', 'outreach', 'contact', 'sources'];
 await mkdir('dist/assets', { recursive: true });
 await cp('assets', 'dist/assets', { recursive: true });
 const siteUrl = (process.env.SITE_URL || 'https://drealllll.github.io/yangtian/').replace(/\/+$/, '') + '/';
