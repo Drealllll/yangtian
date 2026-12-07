@@ -213,6 +213,8 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
 }
 @media (max-width: 1200px) {
   html { scroll-padding-top: 152px; }
+  .site-header { transition: transform 180ms ease; }
+  .site-header.is-scroll-hidden { transform: translateY(-100%); }
   .desktop-nav { display: none; }
   .header-actions { margin-left: auto; }
   .mobile-nav:not([hidden]) { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 4px; padding: 8px 28px 12px; border-top: 1px solid var(--border); }
@@ -347,6 +349,9 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .hero-copy { padding-inline: 20px; }
   .honor-highlights { grid-template-columns: 1fr; }
   body[data-view="honors"] .honor-highlights { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
 }
 @media print {
   .site-layout { display: block; margin: 0; padding: 0; }

@@ -16,6 +16,12 @@
   let publicationLimit = 12;
   const metrics = data.metrics || { papers: '248', citations: '10,000+', hIndex: '50', guidelineStudies: '31', nsfc: '6' };
   const portraitPath = 'assets/yang-tian-profile.jpg';
+  const siteHeader = document.querySelector('.site-header');
+  const mobileHeader = matchMedia('(max-width: 1200px)');
+  let lastScrollY = Math.max(0, window.scrollY);
+  let scrollDirection = 0;
+  let directionTravel = 0;
+  let viewportWidth = window.innerWidth;
   const t = (zh,en) => lang === 'zh' ? zh : en;
   const tr = value => value[lang];
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -162,12 +168,13 @@
     renderShell();
     document.getElementById('content').innerHTML=views[page]();
     updatePublications();
+    showNavigation();
   }
   function navigate(key,push=true) {
     if(!pages.includes(key))return;
     page=key;filter='all';publicationLimit=12;
     if(push)history.pushState({page},'',url(page));
-    render();window.scrollTo({top:0,behavior:'instant'});
+    render();window.scrollTo({top:0,behavior:'instant'});showNavigation();
     document.getElementById('content').focus({preventScroll:true});
   }
   function updateTheme() {
@@ -175,6 +182,31 @@
     document.getElementById('theme-toggle').innerHTML=icon(dark?'sun':'moon');
     document.getElementById('theme-toggle').setAttribute('aria-label',dark?t('切换浅色模式','Switch to light theme'):t('切换深色模式','Switch to dark theme'));
     document.querySelector('meta[name="theme-color"]').content=dark?'#101b2d':'#163a63';
+  }
+  function showNavigation() {
+    siteHeader.classList.remove('is-scroll-hidden');
+    lastScrollY = Math.max(0, window.scrollY);
+    scrollDirection = 0;
+    directionTravel = 0;
+  }
+  function updateNavigationOnScroll() {
+    // Clamp elastic overscroll so a bounce at the bottom does not look like a reversal.
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const y = Math.min(maxScroll, Math.max(0, window.scrollY));
+    const delta = y - lastScrollY;
+    lastScrollY = y;
+    if (!mobileHeader.matches || y <= 24) {
+      showNavigation();
+      return;
+    }
+    if (delta === 0) return;
+    const direction = Math.sign(delta);
+    directionTravel = direction === scrollDirection ? directionTravel + Math.abs(delta) : Math.abs(delta);
+    scrollDirection = direction;
+    if (directionTravel < 16) return;
+    const keyboardFocus = siteHeader.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    if (direction < 0 || keyboardFocus) siteHeader.classList.remove('is-scroll-hidden');
+    else if (y > siteHeader.offsetHeight + 12) siteHeader.classList.add('is-scroll-hidden');
   }
   function toast(text) {
     const el=document.querySelector('.toast');el.textContent=text;el.classList.add('is-open');
@@ -205,6 +237,17 @@
   document.addEventListener('input',event=>{if(event.target.id==='publication-search'){publicationLimit=12;updatePublications();}});
   document.addEventListener('change',event=>{if(event.target.id==='publication-year'){publicationLimit=12;updatePublications();}});
   window.addEventListener('popstate',()=>{const path=location.pathname.replace(root.pathname,'').split('/')[0];lang=new URLSearchParams(location.search).get('lang')||lang;navigate(pages.includes(path)?path:'home',false);});
-  window.addEventListener('scroll',()=>{document.querySelector('.back-top').hidden=window.scrollY<500;},{passive:true});
+  siteHeader.addEventListener('focusin', showNavigation);
+  mobileHeader.addEventListener('change', showNavigation);
+  window.addEventListener('resize',()=>{
+    if (window.innerWidth !== viewportWidth) {
+      viewportWidth = window.innerWidth;
+      showNavigation();
+    }
+  });
+  window.addEventListener('scroll',()=>{
+    document.querySelector('.back-top').hidden=window.scrollY<500;
+    updateNavigationOnScroll();
+  },{passive:true});
   render();
 })();
