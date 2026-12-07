@@ -85,7 +85,11 @@
     entry('2024', '首届临床杰青', 'Inaugural Clinical Distinguished Young Scholar', '国家杰出青年科学基金', 'National Science Fund for Distinguished Young Scholars'),
     entry('2025', '树兰医学奖青年奖', 'Shulan Medicine Youth Award', '第十二届树兰医学奖', '12th Shulan Medicine Awards'),
     entry('2026', '中国抗癌协会青年科学家奖', 'CACA Young Scientist Award', '中国抗癌协会', 'China Anti-Cancer Association'),
-    entry('2018 / 2013', '两获上海市科学技术奖一等奖', 'Two Shanghai Science and Technology First Prizes', '2018年第2完成人 · 2013年第11完成人', 'Second contributor in 2018 · Eleventh contributor in 2013')
+    entry('2018 / 2013', '两获上海市科学技术奖一等奖', 'Two Shanghai Science and Technology First Prizes', '2018年第2完成人 · 2013年第11完成人', 'Second contributor in 2018 · Eleventh contributor in 2013'),
+    researchAwards[3],
+    researchAwards[4],
+    internationalAwards[3],
+    internationalAwards[4]
   ];
 
   const utilityPatents = [

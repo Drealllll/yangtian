@@ -108,7 +108,7 @@ body[data-view="home"] .site-layout { display: block; padding-top: 28px; }
 .feature-section-header > .text-link { flex-shrink: 0; font-size: 14px; margin-bottom: 6px; }
 .section-context { font-size: 13px; color: var(--muted); }
 .honor-highlights { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); background: var(--surface); border-top: 3px solid var(--gold); }
-.honor-highlight { padding: 28px 24px; border-right: 1px solid var(--border); }
+.honor-highlight { padding: 28px 24px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .honor-highlight:last-child { border-right: 0; }
 .honor-year { color: var(--gold); font-family: Georgia,serif; font-size: 25px; display: block; margin-bottom: 14px; }
 .honor-highlight h3 { font-size: 18px; line-height: 1.7; margin: 0; font-weight: 600; }
@@ -212,9 +212,13 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .hero-copy { padding: 38px; }
 }
 @media (max-width: 1200px) {
+  html { scroll-padding-top: 152px; }
   .desktop-nav { display: none; }
   .header-actions { margin-left: auto; }
-  .menu-button { display: inline-grid; }
+  .mobile-nav:not([hidden]) { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 4px; padding: 8px 28px 12px; border-top: 1px solid var(--border); }
+  .mobile-nav .nav-link { justify-content: center; min-height: 44px; padding: 8px 2px; font-size: 13px; line-height: 1.4; white-space: normal; text-align: center; }
+  .mobile-nav .nav-link[aria-current="page"]::after { left: 15%; right: 15%; bottom: 1px; }
+  .profile-sidebar { top: 152px; }
   .site-layout { grid-template-columns: 180px minmax(0,1fr); gap: 28px; margin-inline: 28px; }
   .scholar-hero { grid-template-columns: 1.3fr .8fr; }
   .hero-copy { padding: 32px; }
@@ -226,6 +230,8 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .translation-feature { gap: 36px; padding: 36px; }
 }
 @media (max-width: 900px) {
+  html { scroll-padding-top: 190px; }
+  .mobile-nav:not([hidden]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .site-layout { display: block; margin-inline: 24px; padding-top: 24px; }
   .header-inner { height: 70px; padding-inline: 24px; }
   .brand-subtitle { display: block; }
@@ -264,7 +270,9 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .brand-name { font-size: 18px; }
   .brand-subtitle { font-size: 10px; }
   .header-actions { gap: 6px; }
-  .mobile-nav:not([hidden]) { grid-template-columns: repeat(3,minmax(0,1fr)); padding: 12px 18px; }
+  .mobile-nav:not([hidden]) { padding: 8px 14px 12px; }
+  html[lang="en"] { scroll-padding-top: 238px; }
+  html[lang="en"] .mobile-nav:not([hidden]) { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .scholar-hero { display: block; position: relative; }
   .hero-copy { padding: 28px 24px 30px; }
   .hero-identity { min-height: 168px; padding-right: 118px; }
