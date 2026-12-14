@@ -33,8 +33,8 @@
 body { line-height: 1.8; }
 .site-header { border-top: 4px solid var(--brand); }
 .header-inner { max-width: 1440px; height: 80px; padding: 0 44px; gap: 28px; }
-.brand-name { font-size: 20px; letter-spacing: .06em; }
-.brand-subtitle { font-size: 12px; display: block; font-weight: 400; color: var(--muted); letter-spacing: .12em; }
+.brand-name { font-size: 20px; letter-spacing: .04em; white-space: nowrap; }
+.brand-subtitle { display: inline; margin: 0; font-size: inherit; line-height: inherit; font-weight: 500; color: var(--heading); }
 .desktop-nav { gap: 25px; }
 .nav-link { font-size: 14px; }
 .nav-link[aria-current="page"]::after { height: 3px; background: var(--gold); }
@@ -91,12 +91,11 @@ body[data-view="home"] .site-layout { display: block; padding-top: 28px; }
 .hero-portrait figcaption span { display: block; color: #d5e1f1; font-size: 12px; letter-spacing: .12em; }
 .hero-portrait figcaption strong { display: block; color: white; font-size: 22px; margin-top: 5px; font-weight: 500; }
 .home-impact { padding: 0 32px; border: 1px solid var(--border); border-top: none; background: var(--surface); }
-.home-impact .achievement-grid { margin: 0; border: 0; padding: 30px 0 22px; gap: 28px; }
+.home-impact .achievement-grid { margin: 0; border: 0; padding: 30px 0; gap: 28px; }
 .home-impact .achievement { padding-left: 24px; border-left: 1px solid var(--border); }
 .home-impact .achievement:first-child { padding-left: 0; border-left: 0; }
 .home-impact .achievement strong { font-size: clamp(32px,3.5vw,46px); color: var(--heading); letter-spacing: -.04em; line-height: 1.15; font-weight: 650; }
 .home-impact .achievement span { font-size: 14px; max-width: none; }
-.home-impact .data-caption { margin: 0; padding-bottom: 14px; font-size: 11px; color: var(--muted); }
 .home-block { margin-top: 68px; }
 .about-band { display: grid; grid-template-columns: 1fr 1.7fr; gap: 54px; padding-bottom: 46px; border-bottom: 1px solid var(--border); }
 .about-band h2,.feature-section-header h2,.community-band h2 { font-size: 30px; line-height: 1.5; margin: 0; font-weight: 650; letter-spacing: -.02em; }
@@ -236,7 +235,6 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .mobile-nav:not([hidden]) { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .site-layout { display: block; margin-inline: 24px; padding-top: 24px; }
   .header-inner { height: 70px; padding-inline: 24px; }
-  .brand-subtitle { display: block; }
   .profile-sidebar { display: none; }
   .scholar-hero { min-height: 0; grid-template-columns: 1.2fr .8fr; }
   .hero-copy { padding: 30px 26px; }
@@ -270,7 +268,7 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   body[data-view="home"] .site-layout { padding-top: 18px; }
   .header-inner { padding-inline: 18px; gap: 12px; }
   .brand-name { font-size: 18px; }
-  .brand-subtitle { font-size: 10px; }
+  html[lang="en"] .brand-name { font-size: clamp(15px, 4.5vw, 18px); letter-spacing: 0; }
   .header-actions { gap: 6px; }
   .mobile-nav:not([hidden]) { padding: 8px 14px 12px; }
   html[lang="en"] { scroll-padding-top: 238px; }
@@ -294,7 +292,6 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .home-impact .achievement:nth-child(3) { padding-left: 0; border-left: 0; }
   .home-impact .achievement span { font-size: 13px; }
   .home-impact .achievement strong { font-size: 35px; }
-  .home-impact .data-caption { font-size: 11px; }
   .home-block { margin-top: 42px; }
   .about-band { padding-bottom: 30px; }
   .feature-section-header { gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
@@ -343,7 +340,6 @@ body[data-view="honors"] .honor-highlight { border-bottom: 1px solid var(--borde
   .footer-tagline { display: block; padding: 0; margin: 4px 0 0; border: 0; }
 }
 @media (max-width: 360px) {
-  .brand-subtitle { display: none; }
   .brand-name { font-size: 17px; }
   .header-inner { padding-inline: 12px; }
   .hero-copy { padding-inline: 20px; }
